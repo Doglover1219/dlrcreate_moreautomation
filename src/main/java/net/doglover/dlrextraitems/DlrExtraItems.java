@@ -1,6 +1,8 @@
-package net.doglover.examplemod;
+package net.doglover.dlrextraitems;
 
 import com.mojang.logging.LogUtils;
+import net.doglover.dlrextraitems.item.ModItems;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -14,13 +16,15 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
 // The value here should match an entry in the META-INF/mods.toml file
-@Mod(ExampleMod.MOD_ID)
-public class ExampleMod {
-    public static final String MOD_ID = "examplemod";
+@Mod(net.doglover.dlrextraitems.DlrExtraItems.MOD_ID)
+public class DlrExtraItems {
+    public static final String MOD_ID = "dlrextraitems";
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    public ExampleMod(FMLJavaModLoadingContext context) {
+    public DlrExtraItems(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
+
+        ModItems.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
 
@@ -33,9 +37,13 @@ public class ExampleMod {
 
     }
 
-    // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(ModItems.DIAMOND_SHEET);
+            event.accept(ModItems.EMERALD_DUST);
+            event.accept(ModItems.LAPIS_LAZULI_DUST);
+            event.accept(ModItems.NETHERITE_SCRAP);
+        }
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call
